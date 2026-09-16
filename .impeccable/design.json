@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-09-15T00:00:00Z",
+  "title": "Design System: SynapseX",
+  "extensions": {
+    "colorMeta": {
+      "ground-black": { "role": "primary", "displayName": "Ground Black", "canonical": "#000000", "tonalRamp": ["#000000", "#0a0a0a", "#141414", "#1f1f1f", "#2b2b2b", "#3a3a3a", "#4a4a4a", "#5c5c5c"] },
+      "ink-white": { "role": "primary", "displayName": "Ink White", "canonical": "#FFFFFF", "tonalRamp": ["#1a1a1a", "#333333", "#4d4d4d", "#666666", "#999999", "#cccccc", "#e6e6e6", "#ffffff"] },
+      "ink-white-85": { "role": "neutral", "displayName": "Ink White /85", "canonical": "rgba(255,255,255,0.85)" },
+      "ink-white-70": { "role": "neutral", "displayName": "Ink White /70", "canonical": "rgba(255,255,255,0.70)" },
+      "ink-white-60": { "role": "neutral", "displayName": "Ink White /60", "canonical": "rgba(255,255,255,0.60)" },
+      "ink-white-50": { "role": "neutral", "displayName": "Ink White /50", "canonical": "rgba(255,255,255,0.50)" },
+      "ink-white-45": { "role": "neutral", "displayName": "Ink White /45", "canonical": "rgba(255,255,255,0.45)" },
+      "ink-white-40": { "role": "neutral", "displayName": "Ink White /40 (sub-AA, pinned)", "canonical": "rgba(255,255,255,0.40)" },
+      "ink-white-30": { "role": "neutral", "displayName": "Ink White /30 (sub-AA, pinned)", "canonical": "rgba(255,255,255,0.30)" },
+      "ink-white-25": { "role": "neutral", "displayName": "Ink White /25 (sub-AA, pinned)", "canonical": "rgba(255,255,255,0.25)" },
+      "chrome-white-15": { "role": "neutral", "displayName": "Chrome White /15", "canonical": "rgba(255,255,255,0.15)" },
+      "hairline-white-10": { "role": "neutral", "displayName": "Hairline White /10", "canonical": "rgba(255,255,255,0.10)" },
+      "scrollbar-white-22": { "role": "neutral", "displayName": "Scrollbar White /22", "canonical": "rgba(255,255,255,0.22)" },
+      "watermark-mauve": { "role": "tertiary", "displayName": "Watermark Mauve (one-time device)", "canonical": "#8E7F94" }
+    },
+    "typographyMeta": {
+      "hero-display": { "displayName": "Hero Display", "purpose": "Hero headline stacks only (Brain/And Body, One/Network)." },
+      "metrics-display": { "displayName": "Metrics Display", "purpose": "The three published metric values." },
+      "technology-headline": { "displayName": "Technology Headline", "purpose": "\"Adaptive / Intelligence\" only." },
+      "architecture-headline": { "displayName": "Architecture Headline", "purpose": "\"Three layers. Zero friction.\" only." },
+      "cinematic-statement": { "displayName": "Cinematic Statement", "purpose": "The single scroll-tilted paragraph in the Cinematic section." },
+      "body": { "displayName": "Body", "purpose": "Supporting paragraphs across all sections." },
+      "label": { "displayName": "Label", "purpose": "Uppercase tracked eyebrows and index labels; brief-pinned, not a general pattern." },
+      "watermark": { "displayName": "Watermark", "purpose": "The single Anton SC \"Transcendence\" background watermark. Never reused elsewhere." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "entrance-hold", "value": "800ms setTimeout before any content resolves", "purpose": "The page holds black before the entrance sequence begins." },
+      { "name": "entrance-scramble-stagger", "value": "ScrambleIn delays at 200ms / 500ms / 700ms / 1000ms", "purpose": "Hero headline lines resolve out of noise in sequence." },
+      { "name": "hero-description-ease", "value": "duration 0.9s, ease [0.215, 0.61, 0.355, 1.0], delay 0.2s", "purpose": "Hero supporting paragraph fade+rise." },
+      { "name": "nav-capsule-spring", "value": "spring, stiffness 350, damping 28", "purpose": "Nav menu capsule width spring (48px <-> 290px)." },
+      { "name": "download-hover-spring", "value": "spring, stiffness 400, damping 26", "purpose": "Download pill hover/tap scale and color shift." },
+      { "name": "hamburger-spring", "value": "spring, stiffness 300, damping 20", "purpose": "SquashHamburger bar rotate/collapse." },
+      { "name": "cinematic-scroll-spring", "value": "spring, stiffness 15, damping 32, mass 1.8", "purpose": "Heavily damped scroll-linked 3D tilt and reveal for the Cinematic paragraph (rotateX 24deg, translateY 60->-120px, translateZ 15px, perspective 400px)." },
+      { "name": "whileInView-stagger", "value": "duration 0.7-1.2s, per-item delay index*0.1 to index*0.15", "purpose": "Metrics values, Technology capabilities, and section headers reveal on scroll-into-view." },
+      { "name": "reduced-motion-contract", "value": "MotionConfig reducedMotion=\"user\" for all Motion-driven transitions; manual flatten (transform:none, opacity:1, scramble->plain text, video pause+poster) for scroll-bound useTransform/useMotionTemplate values and setInterval-driven scramble/video-loop effects that sit outside MotionConfig's reach", "purpose": "Accessibility contract for prefers-reduced-motion visitors." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px (Tailwind default)" },
+      { "name": "md", "value": "768px (Tailwind default)" },
+      { "name": "lg", "value": "1024px (Tailwind default)" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Nav Capsule (closed/open)",
+      "kind": "nav",
+      "refersTo": "nav-capsule-closed",
+      "description": "Springs from a 48px icon capsule to a 290px capsule revealing nav links; white-glass fill, no border.",
+      "html": "<div class=\"ds-nav-capsule\"><button class=\"ds-nav-trigger\" aria-label=\"Open menu\"><span class=\"ds-bar ds-bar-1\"></span><span class=\"ds-bar ds-bar-2\"></span><span class=\"ds-bar ds-bar-3\"></span></button></div>",
+      "css": ".ds-nav-capsule { display: flex; align-items: center; height: 48px; width: 48px; border-radius: 14px; background: rgba(255,255,255,0.15); backdrop-filter: blur(12px); overflow: hidden; transition: width 0.4s cubic-bezier(0.34,1.56,0.64,1); } .ds-nav-capsule:hover { background: rgba(255,255,255,0.20); } .ds-nav-trigger { display: flex; align-items: center; justify-content: center; height: 48px; width: 48px; border: none; background: transparent; cursor: pointer; } .ds-bar { position: absolute; left: 12px; width: 18px; height: 1.5px; background: #fff; border-radius: 1.5px; } .ds-bar-1 { top: 17px; } .ds-bar-2 { top: 23px; } .ds-bar-3 { top: 29px; }"
+    },
+    {
+      "name": "Download Pill",
+      "kind": "button",
+      "refersTo": "download-pill",
+      "description": "The only white-filled object on the page; inert by product decision, announces unavailability rather than fabricating a destination.",
+      "html": "<button class=\"ds-download-pill\" aria-disabled=\"true\">Download</button>",
+      "css": ".ds-download-pill { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 24px; border-radius: 9999px; background: #ffffff; color: #000000; font-family: 'Space Mono', monospace; font-size: 15px; border: none; cursor: pointer; transition: background 0.2s, transform 0.2s; } .ds-download-pill:hover, .ds-download-pill:focus-visible { background: #e2e2e6; transform: scale(1.03); } .ds-download-pill:active { transform: scale(0.97); } .ds-download-pill:focus-visible { outline: 1px solid rgba(255,255,255,0.85); outline-offset: 3px; }"
+    },
+    {
+      "name": "Architecture Layer Row",
+      "kind": "custom",
+      "refersTo": "architecture-row",
+      "description": "The system's one bordered component: a 1px white-at-10% hairline row on bare black.",
+      "html": "<li class=\"ds-layer-row\"><span class=\"ds-layer-index\">Layer 1</span><span class=\"ds-layer-name\">Capture</span></li>",
+      "css": ".ds-layer-row { display: flex; align-items: center; justify-content: space-between; height: 72px; width: 100%; max-width: 448px; padding: 0 24px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.10); background: transparent; } .ds-layer-index { font-family: 'Space Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.15em; color: rgba(255,255,255,0.30); } .ds-layer-name { font-family: 'Space Mono', monospace; font-size: 16px; font-weight: 300; color: #ffffff; }"
+    },
+    {
+      "name": "Scrim (bottom variant)",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "One of three layered-gradient legibility scrims placed between video and content, chosen by where the section's content sits.",
+      "html": "<div class=\"ds-scrim-bottom\" aria-hidden=\"true\"></div>",
+      "css": ".ds-scrim-bottom { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.60) 22%, rgba(0,0,0,0.18) 48%, transparent 72%); }"
+    },
+    {
+      "name": "SynapseX Mark",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "One SVG quadrant path repeated at 0/90/180/270 degrees — genuinely 4-fold rotationally symmetric.",
+      "html": "<svg class=\"ds-mark\" width=\"18\" height=\"18\" viewBox=\"-50 -50 100 100\" fill=\"currentColor\" aria-hidden=\"true\"><path transform=\"rotate(0)\" d=\"M 1.5,23 L 1.5,33 C 1.5,38.5 6,43 11.5,43 L 16.5,43 C 22,43 26.5,38.5 26.5,33 Q 28,28 33,26.5 C 38.5,26.5 43,22 43,16.5 L 43,11.5 C 43,6 38.5,1.5 33,1.5 L 23,1.5 Q 12,12 1.5,23 Z\"/><path transform=\"rotate(90)\" d=\"M 1.5,23 L 1.5,33 C 1.5,38.5 6,43 11.5,43 L 16.5,43 C 22,43 26.5,38.5 26.5,33 Q 28,28 33,26.5 C 38.5,26.5 43,22 43,16.5 L 43,11.5 C 43,6 38.5,1.5 33,1.5 L 23,1.5 Q 12,12 1.5,23 Z\"/><path transform=\"rotate(180)\" d=\"M 1.5,23 L 1.5,33 C 1.5,38.5 6,43 11.5,43 L 16.5,43 C 22,43 26.5,38.5 26.5,33 Q 28,28 33,26.5 C 38.5,26.5 43,22 43,16.5 L 43,11.5 C 43,6 38.5,1.5 33,1.5 L 23,1.5 Q 12,12 1.5,23 Z\"/><path transform=\"rotate(270)\" d=\"M 1.5,23 L 1.5,33 C 1.5,38.5 6,43 11.5,43 L 16.5,43 C 22,43 26.5,38.5 26.5,33 Q 28,28 33,26.5 C 38.5,26.5 43,22 43,16.5 L 43,11.5 C 43,6 38.5,1.5 33,1.5 L 23,1.5 Q 12,12 1.5,23 Z\"/></svg>",
+      "css": ".ds-mark { display: block; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Instrument That Answers Back",
+    "overview": "SynapseX's landing page is built as a single dark instrument panel: pure black holds still under five real product videos, and the only things drawn in front of them are white type, white-glass chrome, and one oversized decorative wordmark. Nothing on the page competes with footage for color — there is no second hue anywhere in the shipped build, confirmed by direct inspection of every stylesheet and section. The system is spare on purpose: Space Mono, at whatever weight and slant a moment calls for, is the single typographic voice for every word a visitor reads, so headline, specification, and caption all sound like the same instrument. This is a first-and-only-surface world — there is no incumbent system to reconcile against. Every rule below is read directly off src/App.tsx and its six sections as shipped, not off the direction contract's intentions. Two decisions recorded here are inherited constraints, not open questions: three pinned text-alpha steps read below WCAG AA on pure black, and two eyebrow-style labels exist in a system whose craft floor would otherwise prohibit that device. Both are documented in PRODUCT.md as user-confirmed; this file carries them forward as constraints future surfaces on this project must respect, not defects to silently fix.",
+    "keyCharacteristics": [
+      "True black ground, zero second hue — video supplies all color and light",
+      "One typeface (Space Mono, all weights/styles) for every word; one decorative display face (Anton SC) used exactly once",
+      "White-glass capsule chrome (15% white, blurred, 14px radii) with no borders; 1px 10%-white hairlines for structural rows",
+      "A single reusable scrim system (bottom / even / edges) that keeps text legible over unpredictable footage without ever using a hard vignette",
+      "Motion answers the visitor: entrance is held and staged, not autoplayed at them, and the hero literally responds to pointer/touch input"
+    ],
+    "rules": [
+      { "name": "The One Light Source Rule", "body": "Every color a visitor sees beyond black and white comes from the video underneath, never from a UI fill. No accent hue, gradient brand color, or tinted surface exists anywhere in the shipped code.", "section": "colors" },
+      { "name": "The Watermark Exception", "body": "The Anton SC watermark's radial-gradient(circle, rgba(142,127,148,0) 0%, #8E7F94 70%) text-clip is the one non-black/white color value in the entire system. It is a one-time decorative device for the single 521px \"Transcendence\" watermark — not a reusable token, and not a precedent for introducing a second hue elsewhere.", "section": "colors" },
+      { "name": "The One Voice Rule", "body": "Every word a visitor reads — from hero headline to footer copyright — is set in Space Mono. No second text face is introduced for hierarchy; hierarchy comes from size, weight, and alpha only.", "section": "typography" },
+      { "name": "The Once Rule", "body": "Anton SC exists in the codebase for exactly one purpose: the hero watermark. It is never a candidate for headlines, labels, or any future component.", "section": "typography" },
+      { "name": "The Scrim, Not Shadow Rule", "body": "Legibility over video is won with a gradient scrim keyed to content position, never with a text-shadow-as-crutch or a drop shadow on chrome.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep every color on the page either pure black, white-at-alpha, or footage — no accent hue, ever.",
+      "Do set all visible text in Space Mono; reserve Anton SC for the one existing watermark instance only.",
+      "Do scrim video before laying text over it, and pick the scrim variant (bottom/even/edges) by where that section's content actually sits.",
+      "Do build chrome as blurred white-glass capsules (15% white, 14px radii, no border); reserve hairline borders (white/10) for structural list rows only.",
+      "Do give any Motion-driven entrance/hover animation a reduced-motion fallback; for scroll-linked (useTransform/useMotionTemplate) or interval-driven (scramble, video loop) effects that sit outside MotionConfig, flatten them manually — MotionConfig reducedMotion=\"user\" alone will not reach them."
+    ],
+    "donts": [
+      "Don't introduce a second hue, gradient brand color, or tinted surface anywhere on this project. Video is the only light source, by design invariant, not by omission.",
+      "Don't treat the pinned sub-AA text alphas (/40, /30, /25) as a pattern to extend. They are a user-confirmed, accepted shortfall on specific pinned labels (recorded in PRODUCT.md) — not a house convention for future secondary text. New secondary text should default to /45 or higher unless a future decision explicitly re-pins it.",
+      "Don't canonize the two eyebrow-style labels (\"Performance Metrics,\" \"Architecture\") or the glyph icons (bi-apple on the download control, lucide MoveHorizontal on the swipe cue) as reusable design-system devices. All four are brief-pinned, single-instance uses on this surface; a craft floor without this specific brief pin would refuse kickers/eyebrows and glyph icons, and future surfaces on this project should not inherit them as a default pattern.",
+      "Don't add a drop shadow or hard offset to any chrome element. Depth here is scrim-and-blur, never a cast shadow."
+    ]
+  }
+}
