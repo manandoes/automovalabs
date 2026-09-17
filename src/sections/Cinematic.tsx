@@ -36,6 +36,7 @@ export default function Cinematic() {
 
   return (
     <section
+      id="services"
       ref={sectionRef}
       className="relative h-screen h-[100dvh] w-full overflow-hidden bg-black"
     >

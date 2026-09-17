@@ -10,7 +10,7 @@ const METRICS = [
 
 export default function Metrics() {
   return (
-    <section className="relative min-h-screen w-full overflow-hidden bg-black">
+    <section id="products" className="relative min-h-screen w-full overflow-hidden bg-black">
       <BackgroundVideo src={VIDEOS.metrics} poster="/posters/metrics.jpg" />
       <Scrim variant="even" />
 

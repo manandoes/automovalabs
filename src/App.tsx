@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
+import { Analytics } from '@vercel/analytics/react';
 import Navbar from './components/Navbar';
 import Hero from './sections/Hero';
 import Cinematic from './sections/Cinematic';
@@ -32,6 +33,7 @@ export default function App() {
         <RequestForm />
         <Footer />
       </main>
+      <Analytics />
     </MotionConfig>
   );
 }

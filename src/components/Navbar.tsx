@@ -3,12 +3,9 @@ import { motion } from 'framer-motion';
 import ScrambleText from './ScrambleText';
 
 const NAV_LINKS = [
-  { label: 'Services', onClick: () => window.scrollTo({ top: window.innerHeight, behavior: 'smooth' }) },
-  { label: 'Products', onClick: () => window.scrollTo({ top: window.innerHeight * 2, behavior: 'smooth' }) },
-  {
-    label: 'Contact',
-    onClick: () => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }),
-  },
+  { label: 'Services', href: '#services' },
+  { label: 'Products', href: '#products' },
+  { label: 'Contact', href: '#contact' },
 ] as const;
 
 interface NavbarProps {
@@ -18,11 +15,14 @@ interface NavbarProps {
 export default function Navbar({ entranceComplete }: NavbarProps) {
   const [hovered, setHovered] = useState<string | null>(null);
 
-  const navLink = (label: string, onClick: () => void, mobile: boolean) => (
-    <button
+  const navLink = (label: string, href: string, mobile: boolean) => (
+    <a
       key={label}
-      type="button"
-      onClick={onClick}
+      href={href}
+      onClick={(event) => {
+        event.preventDefault();
+        document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
+      }}
       onMouseEnter={() => setHovered(label)}
       onMouseLeave={() => setHovered(null)}
       aria-label={label}
@@ -31,7 +31,7 @@ export default function Navbar({ entranceComplete }: NavbarProps) {
       }`}
     >
       <ScrambleText text={label} isHovered={hovered === label} />
-    </button>
+    </a>
   );
 
   const logo = (mobile: boolean) => (
@@ -61,7 +61,7 @@ export default function Navbar({ entranceComplete }: NavbarProps) {
         {logo(false)}
 
         <div className="flex items-center gap-8">
-          {NAV_LINKS.map(({ label, onClick }) => navLink(label, onClick, false))}
+          {NAV_LINKS.map(({ label, href }) => navLink(label, href, false))}
         </div>
       </nav>
 
@@ -70,7 +70,7 @@ export default function Navbar({ entranceComplete }: NavbarProps) {
         {logo(true)}
 
         <div className="flex items-center gap-4">
-          {NAV_LINKS.map(({ label, onClick }) => navLink(label, onClick, true))}
+          {NAV_LINKS.map(({ label, href }) => navLink(label, href, true))}
         </div>
       </nav>
     </motion.header>

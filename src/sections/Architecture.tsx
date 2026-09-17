@@ -2,9 +2,9 @@ import { motion } from 'framer-motion';
 import { Instagram, Linkedin, X } from 'lucide-react';
 
 const SOCIALS = [
-  { label: 'Instagram', Icon: Instagram, href: '#' },
-  { label: 'LinkedIn', Icon: Linkedin, href: '#' },
-  { label: 'X', Icon: X, href: '#' },
+  { label: 'Instagram', Icon: Instagram, href: 'https://www.instagram.com/m.ana._n/' },
+  { label: 'LinkedIn', Icon: Linkedin, href: 'https://www.linkedin.com/in/manandoes/' },
+  { label: 'X', Icon: X, href: 'https://x.com/manandoes' },
 ];
 
 export default function Architecture() {
@@ -42,7 +42,7 @@ export default function Architecture() {
               <a
                 href={href}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 aria-label={label}
                 className="flex h-14 w-14 items-center justify-center rounded-full border border-white/10 text-white/60 transition-colors hover:border-white/25 hover:text-white"
               >
