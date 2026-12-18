@@ -2,6 +2,7 @@ node_modules
 dist
 dist-ssr
 *.local
+tmpnpm-cache/
 
 .DS_Store
 Thumbs.db
